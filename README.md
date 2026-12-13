@@ -18,3 +18,9 @@ go test ./...
 5. For keyboard or controller input, move with `frame.Focus(id, reverse)` and confirm with `frame.Activate(id)`.
 
 The optional [paint package](paint/paint.go) draws styled controls onto an RGBA image. Supply `Painter.Text` to draw labels.
+
+## Releases
+
+This module has its own [version](VERSION). A release tag must match that file. The [SDK](https://github.com/TrogonEngine/trogon) tests compatible updates before adopting them.
+
+[Changelog](CHANGELOG.md) · [Release policy](https://github.com/TrogonEngine/trogon/blob/main/docs/versions.md)
