@@ -140,6 +140,11 @@ type Viewport struct {
 
 type Insets struct{ Left, Top, Right, Bottom float64 }
 
+func (v Viewport) safeRect() Rect {
+	m := v.Safe
+	return Rect{m.Left, m.Top, v.Width - m.Right, v.Height - m.Bottom}
+}
+
 // Item is a resolved widget. Render at Bounds and scissor to Clip.
 type Item struct {
 	ID           ID
@@ -155,18 +160,22 @@ func (i Item) interactive() bool { return !i.Disabled && i.Action != "" && !i.Cl
 type Frame struct {
 	screen *Screen
 	items  []Item
+	view   Viewport
 }
+
+// Viewport returns the physical dimensions, margins and scale used for this layout.
+func (f *Frame) Viewport() Viewport { return f.view }
 
 // Layout resolves a complete frame against the current text values.
 // Children anchor to their parent's full bounds and inherit its clip.
 func (s *Screen) Layout(v Viewport, values map[string]string) (*Frame, error) {
 	m := v.Safe
-	safe := Rect{m.Left, m.Top, v.Width - m.Right, v.Height - m.Bottom}
+	safe := v.safeRect()
 	if !finite(v.Scale) || v.Scale <= 0 || !safe.finite() || safe.empty() ||
 		m.Left < 0 || m.Top < 0 || m.Right < 0 || m.Bottom < 0 {
 		return nil, fmt.Errorf("invalid viewport, scale or safe area")
 	}
-	f := &Frame{screen: s, items: make([]Item, len(s.nodes))}
+	f := &Frame{screen: s, view: v, items: make([]Item, len(s.nodes))}
 	for i, n := range s.nodes {
 		w := n.widget
 		parent := Item{Bounds: safe, Clip: safe}
@@ -208,6 +217,19 @@ func (f *Frame) Lookup(id ID) (Item, bool) {
 		return Item{}, false
 	}
 	return f.items[i], true
+}
+
+// ParentClip limits effects such as shadows that extend outside a widget.
+// The root inherits the viewport safe area. Unknown IDs return an empty clip.
+func (f *Frame) ParentClip(id ID) Rect {
+	i, ok := f.screen.index[id]
+	if !ok {
+		return Rect{}
+	}
+	if parent := f.screen.nodes[i].parent; parent >= 0 {
+		return f.items[parent].Clip
+	}
+	return f.view.safeRect()
 }
 
 // Hit returns the topmost enabled action at physical pixel coordinates.
