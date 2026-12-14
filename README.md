@@ -17,6 +17,8 @@ go test ./...
 4. Draw `frame.Items()` in order using each item’s `Bounds` and `Clip`. Use physical pixels for drawing and `frame.Hit(x, y)`.
 5. For keyboard or controller input, move with `frame.Focus(id, reverse)` and confirm with `frame.Activate(id)`.
 
+To reuse a subtree, add a `gameui.Component` to a `gameui.Library` and set `Use` and `Bind` on an instance. Compile with `library.Compile(root, fields...)`. Widgets inside an instance get IDs like `health/fill`. Compiling checks every component. Unknown bindings, unbound parameters and cyclic component references fail before play.
+
 The optional [paint package](paint/paint.go) draws styled controls onto an RGBA image. Supply `Painter.Text` to draw labels.
 
 ## Releases
