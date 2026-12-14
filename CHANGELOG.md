@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.0-alpha.2 - 2026-12-14
+
+### Added
+
+- feat: add reusable components with validated bindings and stable IDs ([#2](https://github.com/TrogonEngine/gameui/pull/2))
+
+[Full comparison](https://github.com/TrogonEngine/gameui/compare/v0.1.0-alpha.1...v0.1.0-alpha.2)
+
 ## v0.1.0-alpha.1 - 2026-12-13
 
 - Build HUDs and menus that share one layout for rendering and input.
