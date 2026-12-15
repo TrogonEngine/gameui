@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.0-alpha.4 - 2026-12-15
+
+### Changed
+
+- docs: license the module under MIT ([#6](https://github.com/TrogonEngine/gameui/pull/6))
+
+[Full comparison](https://github.com/TrogonEngine/gameui/compare/v0.1.0-alpha.3...v0.1.0-alpha.4)
+
 ## v0.1.0-alpha.3 - 2026-12-14
 
 ### Added
