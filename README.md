@@ -36,3 +36,5 @@ Pause opens `Options.Pause` from gameplay and resumes from a menu. Cancel goes b
 This module has its own [version](VERSION). A release tag must match that file. The [SDK](https://github.com/TrogonEngine/trogon) tests compatible updates before adopting them.
 
 [Changelog](CHANGELOG.md) · [Release policy](https://github.com/TrogonEngine/trogon/blob/main/docs/versions.md)
+
+[MIT license](LICENSE)
