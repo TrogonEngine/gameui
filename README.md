@@ -1,17 +1,28 @@
 # Trogon Game UI
 
-Build HUDs and menus without a window. Rendering, pointer input and keyboard navigation share one layout. The core package uses only the Go standard library.
+Lay out HUDs and menus and route input to them, without a window. Drawing, pointer input and keyboard navigation share one layout. The core package uses only the Go standard library.
 
-Try the [pause menu](examples/pause/main.go) with Go 1.27. Both input paths should print `game.resume` and show that gameplay saw no input.
+[Guide](https://trogonengine.github.io/guide/#gameui) · [All modules](https://trogonengine.github.io/#modules) · [Changelog](CHANGELOG.md)
+
+## Install
+
+```sh
+go get github.com/trogonengine/gameui@latest
+```
+
+Needs Go 1.27 or later.
+
+## Try it
 
 ```sh
 go run ./examples/pause
-go test ./...
 ```
+
+The [pause menu](examples/pause/main.go) runs once with the keyboard and once with a gamepad. Both print `game.resume` and show that gameplay saw no input.
 
 ## Build a frame
 
-1. Import `github.com/trogonengine/gameui`. Give each widget a unique ID and each control an action independent of its label.
+1. Give each widget a unique ID and each control an action independent of its label.
 2. Call `gameui.Compile(root, "hp")` to declare the health binding. Recompile when the tree changes.
 3. Call `screen.Layout(viewport, values)` with every binding. Anchors are fractions of the parent. Offsets use logical units.
 4. Draw `frame.Items()` in order using each item’s `Bounds` and `Clip`. Use physical pixels for drawing and `frame.Hit(x, y)`.
@@ -31,10 +42,18 @@ A `gameui.Router` stacks screens such as HUD, pause menu and options. `Define` e
 
 Pause opens `Options.Pause` from gameplay and resumes from a menu. Cancel goes back one screen. A press the menu took keeps its repeats and release, so the button that resumes never reaches gameplay. Use `router.Held` instead of raw device state. Focus starts on the layer's default control and returns to the exact control when a screen above closes. After a recompile it stays on the same ID, or moves to the nearest surviving control.
 
-## Releases
+## Screen files
 
-This module has its own [version](VERSION). A release tag must match that file. The [SDK](https://github.com/TrogonEngine/trogon) tests compatible updates before adopting them.
+For layouts in files with a visual editor and reload on save, use [screen files](https://github.com/TrogonEngine/ui/blob/main/docs/SCREENS.md) from the UI module. Waterworks draws its menus and HUD that way.
 
-[Changelog](CHANGELOG.md) · [Release policy](https://github.com/TrogonEngine/trogon/blob/main/docs/versions.md)
+## Test
 
-[MIT license](LICENSE)
+```sh
+go test ./...
+```
+
+## Releases and license
+
+Trogon is before 1.0, so a release can change an API or a file format in place. Each module has its own [version](VERSION) and tag. The [SDK](https://github.com/TrogonEngine/trogon) tests updates before it adopts them. See the [release policy](https://github.com/TrogonEngine/trogon/blob/main/docs/versions.md).
+
+[MIT](LICENSE).
