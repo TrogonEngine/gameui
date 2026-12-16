@@ -2,7 +2,7 @@
 
 Lay out HUDs and menus and route input to them, without a window. Drawing, pointer input and keyboard navigation share one layout. The core package uses only the Go standard library.
 
-[Guide](https://trogonengine.github.io/guide/#gameui) · [All modules](https://trogonengine.github.io/#modules) · [Changelog](CHANGELOG.md)
+[Documentation](https://trogonengine.github.io/docs/gameui/) · [All modules](https://trogonengine.github.io/docs/#modules) · [Changelog](CHANGELOG.md)
 
 ## Install
 
