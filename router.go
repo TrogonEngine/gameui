@@ -188,8 +188,10 @@ func (r *Router) Push(name string) error {
 	e := &entry{def: d, glide: 1}
 	if d.Remember && d.last != "" {
 		e.focus = d.reconcile(d.frame, d.last)
+	} else if item, ok := d.frame.Lookup(d.Default); ok && item.interactive() {
+		e.focus = d.Default
 	} else {
-		e.focus = d.reconcile(d.frame, d.Default)
+		e.focus = d.frame.Focus("", false)
 	}
 	if r.duration(d.Open) == 0 {
 		e.open = 1

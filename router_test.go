@@ -520,3 +520,18 @@ func TestRouterRejectsAndDefaults(t *testing.T) {
 		t.Fatal("paused game got input")
 	}
 }
+
+func TestDisabledDefaultFocus(t *testing.T) {
+	f := column(t, "menu", "resume", "continue", "quit")
+	f.items[2].Disabled = true
+	r := NewRouter(Options{})
+	if err := r.Define(Layer{Name: "menu", Modal: true, Default: "continue"}, f); err != nil {
+		t.Fatal(err)
+	}
+	if err := r.Push("menu"); err != nil {
+		t.Fatal(err)
+	}
+	if r.Focused() != "resume" {
+		t.Errorf("focus=%q", r.Focused())
+	}
+}
