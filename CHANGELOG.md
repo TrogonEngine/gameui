@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0-alpha.5 - 2026-12-21
+## v0.1.0 - 2026-12-21
 
 ### Changed
 
@@ -8,7 +8,7 @@
 - Skip disabled controls when choosing default focus ([#13](https://github.com/TrogonEngine/gameui/pull/13))
 - Connect Trogon Game UI to the GitHub Pages guides ([#11](https://github.com/TrogonEngine/gameui/pull/11))
 
-[Full comparison](https://github.com/TrogonEngine/gameui/compare/v0.1.0-alpha.4...v0.1.0-alpha.5)
+[Full comparison](https://github.com/TrogonEngine/gameui/compare/v0.1.0-alpha.4...v0.1.0)
 
 ## v0.1.0-alpha.4 - 2026-12-15
 
