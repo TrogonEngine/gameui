@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.2 - 2026-12-23
+
+### Changed
+
+- chore: ignore build output, caches and local settings ([#16](https://github.com/TrogonEngine/gameui/pull/16))
+
+[Full comparison](https://github.com/TrogonEngine/gameui/compare/v0.1.1...v0.1.2)
+
 ## v0.1.1 - 2026-12-21
 
 ### Fixed
